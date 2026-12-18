@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAME COIN Bounty</title>
+<meta name="description" content="The SHAME COIN bounty: stay connected pool mining or running a node. One winner takes 1,000,000,000,000 SHAME. Live standings.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120f03;--bg2:#1c1706;--panel:#241d08;--line:#4d3f0e;--ink:#fff8dc;--ink2:#e8d78f;--ink3:#a8964f;--mag:#ffd400;--pink:#ffe14d;--cyan:#ffb300;--good:#7ee081;--warn:#ff9d2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--pink)}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,56px)}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
+p{margin:0 0 12px;max-width:70ch}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px Unbounded,sans-serif;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+header{padding:56px 0 28px;background:radial-gradient(60% 120% at 85% 0%,#6b5200 0%,transparent 60%),radial-gradient(40% 90% at 0% 100%,#4a2c00 0%,transparent 70%)}
+.lead{color:var(--ink2);font-size:18px;max-width:62ch;margin-top:14px}
+.stratum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:760px}
+.stratum code{font-size:clamp(15px,2.2vw,20px);color:var(--pink);flex:1}
+button{font:700 14px Inter,sans-serif;background:var(--mag);color:#1a1400;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+section{padding:34px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile .k{color:var(--ink3);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.tile .v{font:700 22px Unbounded,sans-serif;margin-top:4px;overflow-wrap:anywhere}
+.tile .s{color:var(--ink3);font-size:13px}
+.tile .v.money{font-size:15px;letter-spacing:-.02em;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.terms .tile .v{font-size:18px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);margin-top:18px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ink3)}
+.on .dot{background:var(--good)}.off .dot{background:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink3);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+pre{background:#0d060b;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:8px 0 14px}
+pre code{color:var(--pink)}
+ol li{margin-bottom:10px}
+.lookup{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lookup input{flex:1;min-width:240px;font:15px "JetBrains Mono",monospace;background:#0d060b;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.muted{color:var(--ink3)}
+.note{border-left:3px solid var(--cyan);padding:8px 14px;background:var(--bg2);border-radius:0 10px 10px 0;color:var(--ink2);max-width:80ch}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink3);font-size:14px}
+.ref{font-size:12px;color:var(--ink3)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--ink2)}
+.pill.new{border-color:var(--good);color:var(--good)}
+.more{margin-top:12px}
+td .mono{font-size:13px}
+.clock{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;max-width:480px;margin:24px 0 12px;text-align:center}
+.clock .v{font-size:clamp(18px,3.2vw,30px);white-space:nowrap;color:var(--pink)}
+@media (max-width:480px){.clock{gap:6px}.clock .tile{padding:12px 4px}.clock .k{font-size:10px;letter-spacing:.02em}}
+.prize{font:800 clamp(34px,6vw,64px) Unbounded,sans-serif;color:var(--pink);margin-top:10px}
+.win{border:1px solid var(--good);background:var(--panel);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);margin-right:4px}
+.badge.g{border-color:var(--good);color:var(--good)}.badge.c{border-color:var(--cyan);color:var(--cyan)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.win{border-color:var(--mag);box-shadow:0 0 40px rgba(255,212,0,.25)}
+.win h2{color:var(--pink)}
+.trophy{font:800 clamp(24px,4vw,40px) Unbounded,sans-serif;color:var(--pink);margin:6px 0 10px;overflow-wrap:anywhere}
+</style>
+<script>
+window.SHAME_API = "https://bdude.tail08d105.ts.net";
+(function () {
+  function show(msg) {
+    if (document.getElementById("live-offline")) return;
+    var d = document.createElement("div");
+    d.id = "live-offline";
+    d.setAttribute("role", "status");
+    d.style.cssText = "background:#2a0000;color:#ffd5d5;border-bottom:2px solid #ff3b3b;" +
+      "padding:10px 16px;text-align:center;font:600 15px/1.4 system-ui,sans-serif";
+    d.textContent = msg;
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  var done = false;
+  var t = setTimeout(function () {
+    if (!done) show("Live numbers are loading slowly - the official node may be busy. Everything else on this page works.");
+  }, 15000);
+  window.addEventListener("DOMContentLoaded", function () {
+    fetch(window.SHAME_API + "/api/stats", {cache: "no-store"}).then(function (r) {
+      done = true; clearTimeout(t);
+      if (!r.ok) throw 0;
+      var o = document.getElementById("live-offline"); if (o) o.remove();
+    }).catch(function () {
+      done = true; clearTimeout(t);
+      show("Live numbers are offline right now (the official node is not reachable). Downloads, guides and the pool address below still work.");
+    });
+  });
+})();
+</script>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.svg" width="34" height="34" alt="" style="display:block">SHAME COIN</a>
+  <div class="links"><a href="index.html">Home</a><a href="explorer.html">Explorer</a><a href="pool.html">Pool</a><a href="miners.html">Miners</a><a href="halving.html">Halving</a><a href="nodes.html">Nodes</a><a href="prize.html">Prize</a><a href="bounty.html" aria-current="page">Bounty</a></div>
+</div></nav>
+
+<header><div class="wrap">
+  <h1>The SHAME bounty</h1>
+  <div class="prize" id="prize">1,000,000,000,000 SHAME</div>
+  <p class="lead">One winner. Stay connected, pool mining and/or running a node, from the start to the end. The winner is picked at random from everyone who qualified.</p>
+  <div class="clock" role="timer" aria-label="Time left"><div class="tile"><div class="v" id="c-d">–</div><div class="k">Days</div></div><div class="tile"><div class="v" id="c-h">–</div><div class="k">Hours</div></div><div class="tile"><div class="v" id="c-m">–</div><div class="k">Minutes</div></div><div class="tile"><div class="v" id="c-s">–</div><div class="k">Seconds</div></div></div>
+  <div id="status" class="status"><span class="dot"></span><span id="statustext">Loading…</span></div>
+</div></header>
+
+<main class="wrap">
+<section id="winnerbox" hidden></section>
+
+<section>
+  <div class="grid">
+    <div class="tile"><div class="k">Bounty prize</div><div class="v" id="t_prize">–</div><div class="s">SHAME, one winner</div></div>
+    <div class="tile"><div class="k">Bug report prize</div><div class="v" id="t_bug">–</div><div class="s">SHAME for real bug reports</div></div>
+    <div class="tile"><div class="k">In the draw</div><div class="v" id="t_in">–</div><div class="s">connected so far, no long breaks</div></div>
+    <div class="tile"><div class="k">Samples taken</div><div class="v" id="t_samples">–</div><div class="s" id="t_last">one every 5 minutes</div></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How to enter</h2>
+  <div class="two">
+    <ol>
+      <li><b>Make your wallet.</b> Run <code>1_WALLET_MANAGER.bat</code> and click <b>Create new address</b>.</li>
+      <li><b>Mine on the pool</b> with <code>8_MINE_ON_POOL.bat</code>, <b>and/or</b> run a node with <code>3_START_NODE_AND_GPU_MINE.bat</code>. Pool address: <code>stratum+tcp://shamecoin-web.ddns.net:3333</code>.</li>
+    </ol>
+    <ol start="3">
+      <li><b>Node runners:</b> reply in the BitcoinTalk bounty thread with your node address and SHAME payout address so you can be registered.</li>
+      <li><b>Stay connected.</b> Short breaks are fine as long as you are back within a day.</li>
+    </ol>
+  </div>
+  <p class="note">The website reads these records from the official node and pool. Nothing is typed in by hand.</p>
+</section>
+
+<section id="board">
+  <h2>Who is in the draw</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Miner</th><th>Worker</th><th>Connected</th><th>How</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+  </table></div>
+  <p class="muted" id="rowsnote"></p>
+</section>
+
+<section id="rules">
+  <h2>Rules</h2>
+  <ul id="rulelist"></ul>
+</section>
+</main>
+
+<footer><div class="wrap">SHAME COIN, owned and developed by Bruce Bogue. Updated every minute from the official node and pool. <a href="prize.html">Referral prize</a> · <a href="nodes.html">Nodes</a> · <a href="miners.html">Miners</a></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat("en-NZ");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when=t=>new Date(t*1000).toLocaleString("en-NZ",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+let END=1802689200;
+function tick(){let s=Math.max(0,END-Math.floor(Date.now()/1000));$("c-d").textContent=nf.format(Math.floor(s/86400));$("c-h").textContent=String(Math.floor(s/3600)%24).padStart(2,"0");$("c-m").textContent=String(Math.floor(s/60)%60).padStart(2,"0");$("c-s").textContent=String(s%60).padStart(2,"0")}
+const addr=a=>`<a class="mono" href="explorer.html#/address/${encodeURIComponent(a)}">${esc(a)}</a>`;
+
+/* ---- confetti and streamers ---- */
+const cv=$("confetti"),cx=cv.getContext("2d");
+const COLORS=["#ffd400","#ffe14d","#fff3a0","#ffb300","#ff9d2e","#ffffff","#ff5da2","#3cc4e8","#7ee081"];
+let parts=[],streams=[],running=false,stopAt=0,spawnUntil=0,W=0,H=0;
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+function size(){const r=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener("resize",size);size();
+function spawn(){
+  for(let i=0;i<6;i++)parts.push({x:rnd(0,W),y:rnd(-40,-8),w:rnd(6,12),h:rnd(9,18),vx:rnd(-1.2,1.2),vy:rnd(1.8,4.2),rot:rnd(0,6.28),vr:rnd(-.2,.2),sw:rnd(0,6.28),c:pick(COLORS)});
+  if(Math.random()<.35)streams.push({x:rnd(0,W),y:rnd(-160,-20),len:Math.round(rnd(9,16)),vy:rnd(1.4,3),amp:rnd(8,22),ph:rnd(0,6.28),sp:rnd(.03,.07),w:rnd(3,6),c:pick(COLORS)});
+}
+function frame(t){
+  cx.clearRect(0,0,W,H);
+  if(t<spawnUntil&&parts.length<260)spawn();
+  for(const p of parts){p.sw+=.06;p.x+=p.vx+Math.sin(p.sw)*.8;p.y+=p.vy;p.rot+=p.vr;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,Math.cos(p.sw*1.3));cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  for(const s of streams){s.y+=s.vy;s.ph+=s.sp;cx.strokeStyle=s.c;cx.lineWidth=s.w;cx.lineCap="round";cx.beginPath();
+    for(let i=0;i<s.len;i++){const px=s.x+Math.sin(s.ph+i*.55)*s.amp,py=s.y-i*7;i?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}
+  parts=parts.filter(p=>p.y<H+30);streams=streams.filter(s=>s.y-s.len*7<H+20);
+  if(t<spawnUntil||parts.length||streams.length)requestAnimationFrame(frame);else{running=false;cx.clearRect(0,0,W,H)}
+}
+function celebrate(ms=12000){spawnUntil=performance.now()+ms;if(!running){running=true;requestAnimationFrame(frame)}}
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let celebrated=false;
+
+async function load(){
+  try{
+    const r=await fetch(window.SHAME_API + "/api/bounty",{cache:"no-store"});const d=await r.json();if(!r.ok)throw 0;
+    if(!d.set_up){$("status").className="status off";$("statustext").textContent="The bounty is not set up on the node yet.";$("rows").innerHTML='<tr><td colspan="5" class="muted">Not started.</td></tr>';return}
+    END=d.end;tick();
+    $("prize").textContent=nf.format(d.prize)+" SHAME";$("t_prize").textContent=nf.format(d.prize);$("t_bug").textContent=nf.format(d.bug_prize);
+    $("t_in").textContent=nf.format(d.in_draw);$("t_samples").textContent=nf.format(d.samples);
+    $("t_last").textContent=d.last_sample?"last "+when(d.last_sample):"one every 5 minutes";
+    $("status").className="status "+(d.state==="running"?"on":"off");
+    $("statustext").textContent=d.state==="running"?"Running · ends "+when(d.end-1):d.state==="finished"?"Finished · "+when(d.end-1):"Starts "+when(d.start);
+    $("rows").innerHTML=d.qualifying.map(x=>`<tr><td class="num">${x.rank}</td><td>${addr(x.address)}</td><td class="mono">${esc((x.workers||[]).join(", ")||"–")}</td><td class="num">${x.hours} h</td><td>${x.mining?'<span class="badge g">pool mining</span>':''}${x.node?'<span class="badge c">node</span>':''}</td></tr>`).join("")||'<tr><td colspan="5" class="muted">Nobody yet. Start mining or run a node to be in the draw.</td></tr>';
+    $("rowsnote").textContent=d.need_address?d.need_address+" node(s) are still connected but have no payout address yet: node runners, reply in the BitcoinTalk thread.":"";
+    $("rulelist").innerHTML=[
+      "<b>One winner</b> takes "+nf.format(d.prize)+" SHAME, picked at random from everyone who qualified.",
+      "Stay connected from "+when(d.start)+" to "+when(d.end-1)+" (NZ time) by pool mining, running a public node, or both. A break of up to a day is fine.",
+      "One node per IP address. The developer's own address and nodes never count.",
+      "Real bug reports can also earn "+nf.format(d.bug_prize)+" SHAME, judged by the developer.",
+      "If the bounty winner also wins the referral prize, they receive both. See the <a href=\"prize.html\">referral prize page</a>.",
+      "SHAME COIN is experimental. No purchase needed, and no value is promised."
+    ].map(x=>"<li>"+x+"</li>").join("");
+    const wb=$("winnerbox"),w=d.winner;
+    if(w){wb.hidden=false;
+      wb.innerHTML=`<div class="win"><h2>🎉 We have a winner! 🎉</h2><div class="trophy">${esc((w.workers||[]).join(", ")||"worker: default")}</div><p>${addr(w.address)}</p><p><b>${nf.format(w.amount)} SHAME</b> · ${esc(w.how)} · picked ${when(w.at)}</p><button type="button" id="again">Throw confetti</button></div>`;
+      $("again").onclick=()=>celebrate(8000);
+      if(!celebrated){celebrated=true;if(!calm)celebrate(12000)}
+    }else wb.hidden=true;
+  }catch(e){$("status").className="status off";$("statustext").textContent="Bounty data is not reachable right now."}
+}
+tick();load();setInterval(tick,1000);setInterval(load,60000);
+</script>
+</body>
+</html>
