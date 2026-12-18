@@ -165,7 +165,7 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
     <span class="tag"><i></i>GPU-mined · proof of work · v4.0.1</span>
     <h1>SHAME COIN</h1>
     <p class="lead">A new cryptocurrency on its own blockchain, secured by <b>SHAMEHASH</b>, a memory-hard proof-of-work algorithm built for graphics cards. Created and developed by Bruce Bogue in Auckland, New Zealand.</p>
-    <div class="cta"><a class="btn main" href="#mine">Set up the miner</a><a class="btn" href="#download">Download</a><a class="btn" href="explorer.html">Block explorer</a><a class="btn" href="#specs">Coin specs</a></div>
+    <div class="cta"><a class="btn main" href="#quick">Download the one-click miner</a><a class="btn" href="#mine">Set up the full kit</a><a class="btn" href="#download">Download</a><a class="btn" href="explorer.html">Block explorer</a><a class="btn" href="#specs">Coin specs</a></div>
   </div>
   <div>
     <div class="fig"><svg id="hero" role="img" aria-label="The SHAME COIN coin above the SHAMEHASH scratchpad grid of 4,096 cells, with a path of cell reads"></svg></div>
@@ -229,6 +229,32 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
     <tbody id="hm_rows"><tr><td colspan="7" class="note">Loading…</td></tr></tbody>
   </table></div>
   <p class="note" style="margin-top:12px">Pool miners are recorded as soon as they connect to the official pool. Solo miners are recorded when they find their first block, because a solo miner sends nothing to anyone until then. Miners stay on the list after they stop.</p>
+</div></section>
+
+<section class="band mine" id="quick"><div class="wrap">
+  <h2>Easiest way: the one-click miner</h2>
+  <p class="lead"><b>SHAME_MINER.exe</b> mines SHAME on the official pool with your graphics card. No Python, no setup files, no settings. Windows 10/11 with an NVIDIA or AMD graphics card.</p>
+  <div class="cta" style="margin-top:0"><a class="btn main" href="https://github.com/brucebogue35-web/ABSOLUTE-NEW-SHAMECOIN/releases/latest/download/SHAME_MINER.exe">Download SHAME_MINER.exe</a><a class="btn" href="https://github.com/brucebogue35-web/ABSOLUTE-NEW-SHAMECOIN/releases/latest">Release page on GitHub</a></div>
+  <div class="cols">
+    <div class="card">
+      <h3>3 steps</h3>
+      <ol class="steps">
+        <li><div><b>Download</b> <code>SHAME_MINER.exe</code> with the button above. It comes from the official GitHub repository <b>brucebogue35-web/ABSOLUTE-NEW-SHAMECOIN</b> only.</div></li>
+        <li><div><b>Double-click it.</b> If Windows says <b>"Windows protected your PC"</b>, click <b>More info</b>, then <b>Run anyway</b>. Windows shows this for any new program that isn't from a big company.</div></li>
+        <li><div><b>Paste your SHAME address</b>, or type <b>2</b> and it makes you a new wallet with a password. It checks your graphics card, then starts mining. Leave the window open (minimising is fine).</div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Good to know</h3>
+      <ul class="checks">
+        <li>Same miner, heat guard and pool as the full kit: it slows down at 90°C, pauses at 93°C and resumes at 87°C.</li>
+        <li>Your address is saved in <code>shame_miner_settings.json</code> next to the exe. Delete that file to start over.</li>
+        <li>If it made you a wallet, <b>back up</b> <code>my_shame_wallet.json</code> and your password. Lose either and the SHAME is gone.</li>
+        <li>Check your payouts on the <a href="pool.html">Pool page</a> under <i>My stats</i>.</li>
+        <li>The miner never asks for your password to mine, and nobody from SHAME COIN will ever ask for it.</li>
+      </ul>
+    </div>
+  </div>
 </div></section>
 
 <section class="band" id="mine"><div class="wrap">
@@ -348,7 +374,7 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
       <h3>What a genuine copy looks like</h3>
       <ul class="checks">
         <li>The folder contains <code>CHECKSUMS.txt</code> and <code>RELEASE_SIGNATURE.json</code>.</li>
-        <li>It's Python files, <code>.bat</code> launchers and documents only. <b>SHAME COIN ships no .exe files.</b></li>
+        <li>It's Python files, <code>.bat</code> launchers and documents only. The only official .exe is <b>SHAME_MINER.exe</b>, and only from the Releases page of that repository.</li>
         <li><code>shamecoin/params.py</code> lists the developer address <code>Sf8wfXeRfLgB6yEXnAEFP94QDDgi22WFuS</code>.</li>
         <li>When the node starts, it shows the genesis block <code>007e4f77…2075ae</code> and the same developer address.</li>
         <li>On GitHub, the repository's <b>Actions</b> tab shows a green tick for the <b>verify</b> check.</li>
@@ -364,7 +390,7 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
       <li>Verify says <b>not signed yet</b> on a copy that claims to be an official release.</li>
       <li>The node stops with <b>"This copy of SHAME COIN has been modified"</b>.</li>
       <li>It shows a developer address other than <code>Sf8wfXeRfLgB6yEXnAEFP94QDDgi22WFuS</code>.</li>
-      <li>It includes an <code>.exe</code>, or anything asks for your wallet file, password or private key to "activate" or "install" it.</li>
+      <li>It includes any <code>.exe</code> other than <b>SHAME_MINER.exe</b> from the official Releases page, or anything asks for your wallet file, password or private key to "activate" or "install" it.</li>
       <li>It came from a look-alike name (such as SHAMEC0IN or SHAME-COIN-PRO), a file-sharing site, or a link someone messaged you.</li>
     </ul>
   </div>
