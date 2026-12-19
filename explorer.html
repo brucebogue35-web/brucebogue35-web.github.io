@@ -72,28 +72,30 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink3);fo
 <script>
 window.SHAME_API = "https://bdude.tail08d105.ts.net";
 (function () {
-  function show(msg) {
-    if (document.getElementById("live-offline")) return;
-    var d = document.createElement("div");
-    d.id = "live-offline";
-    d.setAttribute("role", "status");
-    d.style.cssText = "background:#2a0000;color:#ffd5d5;border-bottom:2px solid #ff3b3b;" +
-      "padding:10px 16px;text-align:center;font:600 15px/1.4 system-ui,sans-serif";
+  function bar(msg, bad) {
+    var d = document.getElementById("live-offline");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "live-offline";
+      d.setAttribute("role", "status");
+      document.body.insertBefore(d, document.body.firstChild);
+    }
+    d.style.cssText = "padding:10px 16px;text-align:center;font:600 15px/1.4 system-ui,sans-serif;" +
+      (bad ? "background:#2a0000;color:#ffd5d5;border-bottom:2px solid #ff3b3b"
+           : "background:#06202a;color:#c9f3ff;border-bottom:2px solid #19e3ff");
     d.textContent = msg;
-    document.body.insertBefore(d, document.body.firstChild);
   }
-  var done = false;
-  var t = setTimeout(function () {
-    if (!done) show("Live numbers are loading slowly - the official node may be busy. Everything else on this page works.");
-  }, 15000);
   window.addEventListener("DOMContentLoaded", function () {
-    fetch(window.SHAME_API + "/api/stats", {cache: "no-store"}).then(function (r) {
-      done = true; clearTimeout(t);
+    bar("Loading live numbers from the SHAME COIN node... this can take up to 20 seconds.", false);
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+    fetch(window.SHAME_API + "/api/stats", {cache: "no-store", signal: ctl ? ctl.signal : undefined}).then(function (r) {
+      clearTimeout(t);
       if (!r.ok) throw 0;
       var o = document.getElementById("live-offline"); if (o) o.remove();
     }).catch(function () {
-      done = true; clearTimeout(t);
-      show("Live numbers are offline right now (the official node is not reachable). Downloads, guides and the pool address below still work.");
+      clearTimeout(t);
+      bar("Live numbers can't be reached right now (the official node may be offline or busy). Refresh in a minute. Downloads, guides and the pool address still work.", true);
     });
   });
 })();
@@ -117,7 +119,7 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
 
 <main class="wrap" id="view" aria-live="polite"></main>
 
-<footer><div class="wrap">SHAME COIN by Bruce Bogue · Read live from this website's SHAME COIN node · <a href="https://bdude.tail08d105.ts.net">bdude.tail08d105.ts.net</a> · Hashrate figures are estimates worked out from difficulty and block times.</div></footer>
+<footer><div class="wrap">SHAME COIN by Bruce Bogue · Read live from the official SHAME COIN node · <a href="index.html">brucebogue35-web.github.io</a> · Hashrate figures are estimates worked out from difficulty and block times.</div></footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -139,9 +141,9 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-copy
 async function api(path){
   let r;
   try { r = await fetch(window.SHAME_API + "/api/explorer" + path, {cache: "no-store"}); }
-  catch (e) { throw new Error("The explorer only works on the official website (https://bdude.tail08d105.ts.net/explorer)."); }
+  catch (e) { throw new Error("The official node can't be reached right now - refresh in a minute."); }
   let d = {};
-  try { d = await r.json(); } catch (e) { throw new Error("The explorer only works on the official website (https://bdude.tail08d105.ts.net/explorer)."); }
+  try { d = await r.json(); } catch (e) { throw new Error("The official node can't be reached right now - refresh in a minute."); }
   if (!r.ok) throw new Error(d.error || "Something went wrong.");
   return d;
 }

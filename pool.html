@@ -63,28 +63,30 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink3);fo
 <script>
 window.SHAME_API = "https://bdude.tail08d105.ts.net";
 (function () {
-  function show(msg) {
-    if (document.getElementById("live-offline")) return;
-    var d = document.createElement("div");
-    d.id = "live-offline";
-    d.setAttribute("role", "status");
-    d.style.cssText = "background:#2a0000;color:#ffd5d5;border-bottom:2px solid #ff3b3b;" +
-      "padding:10px 16px;text-align:center;font:600 15px/1.4 system-ui,sans-serif";
+  function bar(msg, bad) {
+    var d = document.getElementById("live-offline");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "live-offline";
+      d.setAttribute("role", "status");
+      document.body.insertBefore(d, document.body.firstChild);
+    }
+    d.style.cssText = "padding:10px 16px;text-align:center;font:600 15px/1.4 system-ui,sans-serif;" +
+      (bad ? "background:#2a0000;color:#ffd5d5;border-bottom:2px solid #ff3b3b"
+           : "background:#06202a;color:#c9f3ff;border-bottom:2px solid #19e3ff");
     d.textContent = msg;
-    document.body.insertBefore(d, document.body.firstChild);
   }
-  var done = false;
-  var t = setTimeout(function () {
-    if (!done) show("Live numbers are loading slowly - the official node may be busy. Everything else on this page works.");
-  }, 15000);
   window.addEventListener("DOMContentLoaded", function () {
-    fetch(window.SHAME_API + "/api/stats", {cache: "no-store"}).then(function (r) {
-      done = true; clearTimeout(t);
+    bar("Loading live numbers from the SHAME COIN node... this can take up to 20 seconds.", false);
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+    fetch(window.SHAME_API + "/api/stats", {cache: "no-store", signal: ctl ? ctl.signal : undefined}).then(function (r) {
+      clearTimeout(t);
       if (!r.ok) throw 0;
       var o = document.getElementById("live-offline"); if (o) o.remove();
     }).catch(function () {
-      done = true; clearTimeout(t);
-      show("Live numbers are offline right now (the official node is not reachable). Downloads, guides and the pool address below still work.");
+      clearTimeout(t);
+      bar("Live numbers can't be reached right now (the official node may be offline or busy). Refresh in a minute. Downloads, guides and the pool address still work.", true);
     });
   });
 })();
@@ -180,7 +182,7 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
 </section>
 </main>
 
-<footer><div class="wrap">SHAME COIN by Bruce Bogue · Official website <a href="https://bdude.tail08d105.ts.net">bdude.tail08d105.ts.net</a> · Live pool figures only show on the official website.</div></footer>
+<footer><div class="wrap">SHAME COIN by Bruce Bogue · Official website <a href="index.html">brucebogue35-web.github.io</a> · Live pool figures come from Bruce's node and can take up to 20 seconds to load.</div></footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -198,7 +200,7 @@ $("copy").onclick = () => { navigator.clipboard?.writeText($("stratum").textCont
 async function load(){
   let d;
   try { const r = await fetch(window.SHAME_API + "/api/pool", {cache: "no-store"}); d = await r.json(); }
-  catch (e) { setStatus(false, "Live figures only show on the official website"); return; }
+  catch (e) { setStatus(false, "Live figures can't be reached right now - refresh in a minute"); return; }
   if (!d.online){ if (d.stratum) $("stratum").textContent = d.stratum; setStatus(false, "The pool is offline right now"); return; }
   const p = d.pool, n = d.network;
   if (p.stratum) $("stratum").textContent = p.stratum;
@@ -229,7 +231,7 @@ var lookup = async function(addr){
   try { localStorage.setItem("shame-pool-addr", addr); } catch (e) {}
   let m;
   try { const r = await fetch(window.SHAME_API + "/api/pool/miner/" + encodeURIComponent(addr), {cache: "no-store"}); m = await r.json(); }
-  catch (e) { $("mine").textContent = "Miner stats only show on the official website."; return; }
+  catch (e) { $("mine").textContent = "Miner stats can't be reached right now - refresh in a minute."; return; }
   if (m.online === false || m.error){ $("mine").textContent = m.error || "The pool is offline right now."; return; }
   const rows = (m.workers || []).map(w => `<tr><td>${esc(w.worker)}</td><td class="num">${rate(w.hashrate_estimate)}</td><td>${ago(w.last_share)}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">No workers mining right now.</td></tr>`;
   const pays = (m.payments || []).map(x => `<tr><td class="num">${esc(x.amount_fmt)}</td><td class="mono"><a href="explorer.html#/tx/${esc(x.txid)}">${esc(short(x.txid))}</a></td><td>${ago(x.time)}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">No payments yet.</td></tr>`;
