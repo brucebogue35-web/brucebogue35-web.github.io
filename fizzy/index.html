@@ -97,8 +97,8 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   <h2>NEW ADDRESS AS OF NOW</h2>
   <p><b>Official pool</b> (port 8655): <code>http://fizzycoin-cpu.ddns.net:8655</code></p>
   <p><b>Seed node</b> (port 8645): <code>http://fizzycoin-cpu.ddns.net:8645</code></p>
-  <p><b>FIZZY 2.1.1 is out, with the new address built in. Upgrade ASAP.</b></p>
-  <p style="margin-top:12px"><a class="btn go" href="#download">⬇ Get FIZZY 2.1.1</a></p>
+  <p><b>FIZZY 2.2.0 is out: a security update. Please upgrade.</b></p>
+  <p style="margin-top:12px"><a class="btn go" href="#download">⬇ Get FIZZY 2.2.0</a></p>
 </div>
 <header class="hero">
   <h1 class="grad">FIZZY</h1>
@@ -166,19 +166,19 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   <p class="lead">For Windows 10/11, 64-bit. Free, under 1 MB, with all the source code included.</p>
   <div class="grid g2">
     <div class="card">
-      <h3>FIZZY 2.1.1</h3>
-      <p style="margin:12px 0 14px"><a class="btn go" href="https://github.com/brucebogue35-web/FIZZY/raw/main/release/FIZZY-2.1.1-mainnet.zip">⬇ FIZZY-2.1.1-mainnet.zip</a></p>
+      <h3>FIZZY 2.2.0</h3>
+      <p style="margin:12px 0 14px"><a class="btn go" href="https://github.com/brucebogue35-web/FIZZY/raw/main/release/FIZZY-2.2.0-mainnet.zip">⬇ FIZZY-2.2.0-mainnet.zip</a></p>
       <p>SHA-256 of the zip:</p>
-      <div class="copy"><code id="sha" style="font-size:12px">6f674bccc73376d78e1e0c2a2007e7aac48bb59f50e3a274129fd8cdcbcc9d97</code><button data-copy="sha">Copy</button></div>
+      <div class="copy"><code id="sha" style="font-size:12px">d7a80f3a6a2da05480f61b185c9778bd849a4be0ed5c4106442762f060f4515e</code><button data-copy="sha">Copy</button></div>
       <p><a href="https://github.com/brucebogue35-web/FIZZY/releases">All releases and notes on GitHub</a></p>
     </div>
     <div class="card">
       <h3>Upgrading from an older version?</h3>
       <p>Older versions look for the old seed address and can end up mining a separate chain, so please upgrade.</p>
-      <p style="margin-top:10px">1. Close FIZZY and unzip 2.1.1 into a new folder.</p>
+      <p style="margin-top:10px">1. Close FIZZY and unzip 2.2.0 into a new folder.</p>
       <p>2. Copy <code>wallet.json</code> and the <code>fizzy_data</code> folder across from your old one.</p>
       <p>3. Run <code>START FIZZY.bat</code>.</p>
-      <p style="margin-top:10px">New in 2.1.1: the new seed node and official pool are built in, and payments are no longer lost when a block is replaced by a heavier chain.</p>
+      <p style="margin-top:10px">New in 2.2.0: 51% attack protection (checkpoints and a 50-block reorg limit), junk-payment and DoS protection, bad peers banned, web pages blocked from sending commands to FIZZY on your PC, and a stricter VERIFY.bat that shows if a release is OFFICIAL.</p>
     </div>
   </div>
 </section>
