@@ -150,7 +150,7 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
       var o = document.getElementById("live-offline"); if (o) o.remove();
     }).catch(function () {
       clearTimeout(t);
-      bar("Live numbers can't be reached right now (the official node may be offline or busy). Refresh in a minute. Downloads, guides and the pool address still work.", true);
+      bar("Live numbers can't be reached right now (the official node may be offline or busy). Saved figures are shown instead. Downloads, guides and the pool address still work.", true);
     });
   });
 })();
@@ -164,7 +164,7 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
 
 <header class="hero band" id="top"><div class="wrap">
   <div>
-    <span class="tag"><i></i>GPU-mined · proof of work · v4.0.1</span>
+    <span class="tag"><i></i>GPU-mined · proof of work · v4.1.0</span>
     <h1>SHAME COIN</h1>
     <p class="lead">A new cryptocurrency on its own blockchain, secured by <b>SHAMEHASH</b>, a memory-hard proof-of-work algorithm built for graphics cards. Created and developed by Bruce Bogue in Auckland, New Zealand.</p>
     <div class="cta"><a class="btn main" href="#quick">Download the one-click miner</a><a class="btn" href="#mine">Set up the full kit</a><a class="btn" href="#download">Download</a><a class="btn" href="explorer.html">Block explorer</a><a class="btn" href="#specs">Coin specs</a></div>
@@ -192,15 +192,15 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
   <h2>Live stats</h2>
   <p class="lead">Real numbers, refreshed automatically: this site's visitors, the official GitHub repository, and the SHAME COIN network as seen by Bruce's node.</p>
   <div class="stats" id="statgrid">
-    <div class="stat"><span>Site views</span><b id="s_views">–</b><small id="s_views_n">total</small></div>
-    <div class="stat"><span>Visitors today</span><b id="s_today">–</b><small id="s_week">last 7 days: –</small></div>
-    <div class="stat"><span>Downloads</span><b id="s_dl">–</b><small>signed release files, from GitHub</small></div>
-    <div class="stat"><span>GitHub stars</span><b id="s_stars">–</b><small id="s_forks">forks: –</small></div>
-    <div class="stat"><span>Block height</span><b id="s_height">–</b><small id="s_net">SHAME COIN network</small></div>
-    <div class="stat"><span>Network hashrate</span><b id="s_hash">–</b><small>estimate from the last 30 blocks</small></div>
-    <div class="stat"><span>Connected nodes</span><b id="s_nodes">–</b><small>linked to Bruce's node right now</small></div>
+    <div class="stat"><span>Site views</span><b id="s_views">1,968</b><small id="s_views_n">since 2026-12-09</small></div>
+    <div class="stat"><span id="s_today_l">Visitors on 29 Dec</span><b id="s_today">7</b><small id="s_week">7 days to 29 Dec: 51</small></div>
+    <div class="stat"><span>Downloads</span><b id="s_dl">19</b><small>signed release files, from GitHub</small></div>
+    <div class="stat"><span>GitHub stars</span><b id="s_stars">0</b><small id="s_forks">forks: 0</small></div>
+    <div class="stat"><span>Block height</span><b id="s_height">47,752</b><small id="s_net">SHAME COIN mainnet</small></div>
+    <div class="stat"><span>Network hashrate</span><b id="s_hash">40,464 H/s</b><small>estimate from the last 30 blocks</small></div>
+    <div class="stat"><span>Connected nodes</span><b id="s_nodes">0</b><small id="s_nodes_n">linked to Bruce's node when saved</small></div>
   </div>
-  <p class="note" id="s_note" style="margin-top:12px">Live stats appear when this site is served by the SHAME COIN website server.</p>
+  <p class="note" id="s_note" style="margin-top:12px">Saved figures as of 29 Dec 2026, 10:58am NZ time. Live figures replace them when they load.</p>
 </div></section>
 
 <section class="band" id="leaderboard"><div class="wrap">
@@ -236,7 +236,7 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
 <section class="band mine" id="quick"><div class="wrap">
   <h2>Easiest way: the one-click miner</h2>
   <p class="lead"><b>SHAME_MINER.exe</b> mines SHAME on the official pool with your graphics card. No Python, no setup files, no settings. Windows 10/11 with an NVIDIA or AMD graphics card.</p>
-  <div class="cta" style="margin-top:0"><a class="btn main" href="https://github.com/brucebogue35-web/ABSOLUTE-NEW-SHAMECOIN/releases/latest/download/SHAME_MINER.exe">Download SHAME_MINER.exe</a><a class="btn" href="https://github.com/brucebogue35-web/ABSOLUTE-NEW-SHAMECOIN/releases/latest">Release page on GitHub</a></div>
+  <div class="cta" style="margin-top:0"><a class="btn main" href="https://github.com/brucebogue35-web/ABSOLUTE-NEW-SHAMECOIN/releases/download/v4.0.1-miner/SHAME_MINER.exe">Download SHAME_MINER.exe</a><a class="btn" href="https://github.com/brucebogue35-web/ABSOLUTE-NEW-SHAMECOIN/releases/tag/v4.0.1-miner">Release page on GitHub</a></div>
   <div class="cols">
     <div class="card">
       <h3>3 steps</h3>
@@ -267,7 +267,7 @@ window.SHAME_API = "https://bdude.tail08d105.ts.net";
       <h3>Windows: 7 steps</h3>
       <ol class="steps">
         <li><div><b>Install Python.</b> Download it free from <b>python.org</b> and run the installer. On the first screen, tick <b>"Add python.exe to PATH"</b>.</div></li>
-        <li><div><b>Download SHAME COIN.</b> On the official GitHub page, open <b>Releases</b> and download the newest <code>SHAMECOIN_…_public_signed.zip</code>. (<a href="#download">How to spot the official page</a>.)</div></li>
+        <li><div><b>Download SHAME COIN.</b> On the official GitHub page, open <b>Releases</b> and download <b>Source code (zip)</b> under the newest release. (<a href="#download">How to spot the official page</a>.)</div></li>
         <li><div><b>Unzip it.</b> Right-click the ZIP, choose <b>Extract All</b>, and open the folder.</div></li>
         <li><div><b>Check it's genuine.</b> Double-click <code>VERIFY_RELEASE.bat</code>. It should say <b>OFFICIAL RELEASE</b>.</div></li>
         <li><div><b>Set up your graphics card.</b> Double-click <code>INSTALL_GPU_SUPPORT.bat</code> and wait. It should finish with <b>READY</b> and <b>GPU self-test passed</b>.</div></li>
@@ -366,8 +366,8 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
       <div id="ghbox"></div>
       <ol class="steps">
         <li><div><b>Open the official repository</b> using the link on this site. Don't use links sent in messages, posts or ads.</div></li>
-        <li><div><b>Check you're in the right place:</b> the repository is <b>ABSOLUTE-NEW-SHAMECOIN</b>, owned by Bruce Bogue's GitHub account <b>brucebogue35-web</b> (the same one this site links to), and its README names the developer address <code>Sf8w…WFuS</code>.</div></li>
-        <li><div><b>Download:</b> open <b>Releases</b> on the repository page and download the newest signed package, for example <code>SHAMECOIN_v4.0.1_public_signed.zip</code>. The green <b>Code → Download ZIP</b> button also gives you the official files.</div></li>
+        <li><div><b>Check you're in the right place:</b> the repository is <b>ABSOLUTE-NEW-SHAMECOIN</b>, owned by Bruce Bogue's GitHub account <b>brucebogue35-web</b> (the same one this site links to), and its README names the developer wallet <code>SNfy…qcrv9</code>.</div></li>
+        <li><div><b>Download:</b> open <b>Releases</b> on the repository page and download <b>Source code (zip)</b> under the newest release (<b>v4.1.0</b>). The green <b>Code → Download ZIP</b> button also gives you the official files.</div></li>
         <li><div><b>Unzip it</b> anywhere you like, for example your Documents folder.</div></li>
         <li><div><b>Verify it:</b> double-click <code>VERIFY_RELEASE.bat</code> (Windows) or run <code>python3 shame.py release verify</code> (Linux).</div></li>
       </ol>
@@ -377,12 +377,12 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
       <ul class="checks">
         <li>The folder contains <code>CHECKSUMS.txt</code> and <code>RELEASE_SIGNATURE.json</code>.</li>
         <li>It's Python files, <code>.bat</code> launchers and documents only. The only official .exe is <b>SHAME_MINER.exe</b>, and only from the Releases page of that repository.</li>
-        <li><code>shamecoin/params.py</code> lists the developer address <code>Sf8wfXeRfLgB6yEXnAEFP94QDDgi22WFuS</code>.</li>
-        <li>When the node starts, it shows the genesis block <code>007e4f77…2075ae</code> and the same developer address.</li>
+        <li><code>shamecoin/params.py</code> lists the developer wallet <code>SNfysp4WSaTty3yTqnMvhpgpaWzbAqcrv9</code> (fees from block 24,000).</li>
+        <li>When the node starts, it shows the genesis block <code>007e4f77…6c71851</code> and the same developer wallet.</li>
         <li>On GitHub, the repository's <b>Actions</b> tab shows a green tick for the <b>verify</b> check.</li>
       </ul>
       <p style="margin-top:14px"><b>The verify message you must see</b> (the file count depends on the package):</p>
-      <div class="cmd wrapcmd"><pre>OFFICIAL RELEASE: all 44 files match and are signed by the developer Sf8wfXeRfLgB6yEXnAEFP94QDDgi22WFuS</pre><button class="copy" type="button">Copy</button></div>
+      <div class="cmd wrapcmd"><pre>OFFICIAL RELEASE: all 76 files match and are signed by the developer SNfysp4WSaTty3yTqnMvhpgpaWzbAqcrv9</pre><button class="copy" type="button">Copy</button></div>
     </div>
   </div>
   <div class="warn" style="margin-top:24px">
@@ -391,7 +391,7 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
       <li>Verify says <b>NOT AN UNMODIFIED RELEASE</b>, <b>SIGNATURE INVALID</b>, or names files as <b>MODIFIED</b> or <b>MISSING</b>.</li>
       <li>Verify says <b>not signed yet</b> on a copy that claims to be an official release.</li>
       <li>The node stops with <b>"This copy of SHAME COIN has been modified"</b>.</li>
-      <li>It shows a developer address other than <code>Sf8wfXeRfLgB6yEXnAEFP94QDDgi22WFuS</code>.</li>
+      <li>It shows a developer wallet other than <code>SNfysp4WSaTty3yTqnMvhpgpaWzbAqcrv9</code>. (Versions before v4.1.0 showed the old address <code>Sf8wfXeRfLgB6yEXnAEFP94QDDgi22WFuS</code>. They are out of date, so download the newest.)</li>
       <li>It includes any <code>.exe</code> other than <b>SHAME_MINER.exe</b> from the official Releases page, or anything asks for your wallet file, password or private key to "activate" or "install" it.</li>
       <li>It came from a look-alike name (such as SHAMEC0IN or SHAME-COIN-PRO), a file-sharing site, or a link someone messaged you.</li>
     </ul>
@@ -417,7 +417,7 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
     <tr><th>Minimum transaction fee</th><td class="n">1,000 blush (0.00001 SHAME)</td></tr>
     <tr><th>Signatures / addresses</th><td>Ed25519; Base58Check addresses beginning with S</td></tr>
     <tr><th>Network port</th><td class="n">19420</td></tr>
-    <tr><th>Official node list</th><td><a href="https://bdude.tail08d105.ts.net/seeds.json">seeds.json</a> on the official website (new nodes read it automatically)</td></tr>
+    <tr><th>Official node list</th><td><a href="https://brucebogue35-web.github.io/seeds.json">seeds.json</a> on the official website (new nodes read it automatically)</td></tr>
     <tr><th>Mainnet genesis block</th><td><code>007e4f776a3c5d1d04b802d98a16f34ac4398b6e24a6960b2ede313b86c71851</code></td></tr>
   </table></div>
 </div></section>
@@ -438,8 +438,8 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
       <h3>Share of block rewards</h3>
       <div class="feebar" role="img" aria-label="In the first 2 years miners receive over 99.9999 percent of block rewards, the developer under 0.0001 percent"><i style="width:99.9999%;background:var(--mag)"></i><i style="width:.0001%;min-width:3px;background:var(--warn)"></i></div>
       <p>In the first 2 years, <b>over 99.9999%</b> to miners and <b>0.0000742%</b> to the developer: 19,050 out of every 25,667,351,129 SHAME (120 blocks). The developer share grows as the reward halves. Network fees are separate.</p>
-      <p class="note">Developer address, locked into the genesis block:</p>
-      <div class="cmd"><pre>Sf8wfXeRfLgB6yEXnAEFP94QDDgi22WFuS</pre><button class="copy" type="button">Copy</button></div>
+      <p class="note">Developer wallet (all fees from block 24,000):</p>
+      <div class="cmd"><pre>SNfysp4WSaTty3yTqnMvhpgpaWzbAqcrv9</pre><button class="copy" type="button">Copy</button></div>
     </div>
   </div>
 </div></section>
@@ -576,6 +576,7 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
     const s = d.site || {}, g = d.github || {}, n = d.network || {};
     set("s_views", nf.format(s.total_views ?? 0));
     set("s_views_n", "since " + (s.counting_since || "launch"));
+    set("s_today_l", "Visitors today");
     set("s_today", nf.format(s.today_visitors ?? 0));
     set("s_week", "last 7 days: " + nf.format(s.last_7_days_visitors ?? 0));
     if (g.available && g.release_downloads !== undefined) {
@@ -587,7 +588,7 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
       set("s_height", nf.format(n.height));
       set("s_net", n.network === "mainnet" ? "SHAME COIN mainnet" : "network: " + n.network);
       set("s_hash", nf.format(Math.round(n.network_hashrate_estimate)) + " H/s");
-      if (n.connected_nodes !== undefined) set("s_nodes", nf.format(n.connected_nodes));
+      if (n.connected_nodes !== undefined) { set("s_nodes", nf.format(n.connected_nodes)); set("s_nodes_n", "linked to Bruce's node right now"); }
     }
     const parts = ["Updated " + new Date(d.generated_at * 1000).toLocaleTimeString() + "."];
     if (!g.available) parts.push("GitHub figures appear once the official repository is set.");
@@ -601,7 +602,6 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
   const fromGithub = async () => {
     const m = OFFICIAL_GITHUB.match(/github\.com\/([^/]+)\/([^/#?]+)/);
     const parts = [];
-    hideTile("s_height"); hideTile("s_hash"); hideTile("s_nodes");
     if (m) {
       const api = "https://api.github.com/repos/" + m[1] + "/" + m[2];
       try {
@@ -614,17 +614,7 @@ python shame.py node --open --mine</pre><button class="copy" type="button">Copy<
         parts.push("GitHub figures read live from github.com at " + new Date().toLocaleTimeString() + ".");
       } catch (e) { parts.push("GitHub figures couldn't be loaded right now."); }
     } else parts.push("GitHub figures appear once the official repository is set.");
-    if (GOATCOUNTER) {
-      try {
-        const r = await fetch("https://" + GOATCOUNTER + ".goatcounter.com/counter/TOTAL.json");
-        if (!r.ok) throw 0;
-        const c = await r.json();
-        set("s_views", String(c.count ?? "–"));
-        set("s_views_n", "total, counted by GoatCounter");
-      } catch (e) { parts.push("Visit count couldn't be loaded right now."); }
-      hideTile("s_today");
-    } else { hideTile("s_views"); hideTile("s_today"); }
-    parts.push("Block height, hashrate and connected nodes are shown on Bruce's self-hosted site.");
+    parts.unshift("Live figures can't be reached right now. The network and visitor figures shown were saved 29 Dec 2026, 10:58am NZ time.");
     set("s_note", parts.join(" "));
     return true;
   };
