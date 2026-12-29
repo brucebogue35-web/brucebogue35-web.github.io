@@ -8,6 +8,6 @@
   "pools": [
     "stratum+tcp://shamecoin-web.ddns.net:3333"
   ],
-  "explorer": "https://bdude.tail08d105.ts.net/explorer",
+  "explorer": "https://bdude-1.tail08d105.ts.net/explorer",
   "updated": "2026-12-19"
 }
